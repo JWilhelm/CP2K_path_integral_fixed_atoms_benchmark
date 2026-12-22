@@ -1,0 +1,191 @@
+&GLOBAL
+  PRINT_LEVEL LOW
+  PROJECT run
+  RUN_TYPE PINT
+&END GLOBAL
+
+&MOTION
+  &CONSTRAINT
+    &FIXED_ATOMS
+      COMPONENTS_TO_FIX XYZ
+      LIST 1
+    &END FIXED_ATOMS
+  &END CONSTRAINT
+  &PINT
+    DT 0.25
+    HARM_INT NUMERIC
+    NRESPA 10
+    NUM_STEPS 30000
+    P 12
+    PROPAGATOR PIMD
+    TEMP 300.0
+    TRANSFORMATION NORMAL
+    &INIT
+      THERMOSTAT_SEED 12
+    &END INIT
+    &NOSE
+      NNOS 3
+    &END NOSE
+    &PRINT
+      &CENTROID_GYR
+        &EACH
+          PINT 500
+        &END EACH
+      &END CENTROID_GYR
+      &CENTROID_POS
+        &EACH
+          PINT 500
+        &END EACH
+      &END CENTROID_POS
+      &CENTROID_VEL OFF
+      &END CENTROID_VEL
+    &END PRINT
+  &END PINT
+  &PRINT
+    &RESTART OFF
+    &END RESTART
+    &RESTART_HISTORY OFF
+    &END RESTART_HISTORY
+    &TRAJECTORY OFF
+    &END TRAJECTORY
+  &END PRINT
+&END MOTION
+
+&FORCE_EVAL
+  METHOD FIST
+  &MM
+    &FORCEFIELD
+      DO_NONBONDED F
+      &BOND
+        ATOMS C H
+        K 0.34329
+        KIND HARMONIC
+        R0 0.0
+      &END BOND
+      &CHARGE
+        ATOM C
+        CHARGE 0.0
+      &END CHARGE
+      &CHARGE
+        ATOM H
+        CHARGE 0.0
+      &END CHARGE
+    &END FORCEFIELD
+    &POISSON
+      &EWALD
+        EWALD_TYPE NONE
+      &END EWALD
+    &END POISSON
+  &END MM
+  &SUBSYS
+    &CELL
+      ABC 12.0 12.0 12.0
+    &END CELL
+    &COORD
+      C 0.000 0.000 0.000
+      H 0.050 0.000 0.000
+      C 3.000 0.000 0.000
+      H 3.050 0.000 0.000
+      C 6.000 0.000 0.000
+      H 6.050 0.000 0.000
+      C 9.000 0.000 0.000
+      H 9.050 0.000 0.000
+      C 0.000 3.000 0.000
+      H 0.050 3.000 0.000
+      C 3.000 3.000 0.000
+      H 3.050 3.000 0.000
+      C 6.000 3.000 0.000
+      H 6.050 3.000 0.000
+      C 9.000 3.000 0.000
+      H 9.050 3.000 0.000
+      C 0.000 6.000 0.000
+      H 0.050 6.000 0.000
+      C 3.000 6.000 0.000
+      H 3.050 6.000 0.000
+      C 6.000 6.000 0.000
+      H 6.050 6.000 0.000
+      C 9.000 6.000 0.000
+      H 9.050 6.000 0.000
+      C 0.000 9.000 0.000
+      H 0.050 9.000 0.000
+      C 3.000 9.000 0.000
+      H 3.050 9.000 0.000
+      C 6.000 9.000 0.000
+      H 6.050 9.000 0.000
+      C 9.000 9.000 0.000
+      H 9.050 9.000 0.000
+      C 0.000 0.000 3.000
+      H 0.050 0.000 3.000
+      C 3.000 0.000 3.000
+      H 3.050 0.000 3.000
+      C 6.000 0.000 3.000
+      H 6.050 0.000 3.000
+      C 9.000 0.000 3.000
+      H 9.050 0.000 3.000
+      C 0.000 3.000 3.000
+      H 0.050 3.000 3.000
+      C 3.000 3.000 3.000
+      H 3.050 3.000 3.000
+      C 6.000 3.000 3.000
+      H 6.050 3.000 3.000
+      C 9.000 3.000 3.000
+      H 9.050 3.000 3.000
+      C 0.000 6.000 3.000
+      H 0.050 6.000 3.000
+      C 3.000 6.000 3.000
+      H 3.050 6.000 3.000
+      C 6.000 6.000 3.000
+      H 6.050 6.000 3.000
+      C 9.000 6.000 3.000
+      H 9.050 6.000 3.000
+      C 0.000 9.000 3.000
+      H 0.050 9.000 3.000
+      C 3.000 9.000 3.000
+      H 3.050 9.000 3.000
+      C 6.000 9.000 3.000
+      H 6.050 9.000 3.000
+      C 9.000 9.000 3.000
+      H 9.050 9.000 3.000
+    &END COORD
+    &TOPOLOGY
+      CONNECTIVITY GENERATE
+      &GENERATE
+        BONDLENGTH_MAX 1.0
+        &BOND ADD
+          ATOMS 1 2
+          ATOMS 3 4
+          ATOMS 5 6
+          ATOMS 7 8
+          ATOMS 9 10
+          ATOMS 11 12
+          ATOMS 13 14
+          ATOMS 15 16
+          ATOMS 17 18
+          ATOMS 19 20
+          ATOMS 21 22
+          ATOMS 23 24
+          ATOMS 25 26
+          ATOMS 27 28
+          ATOMS 29 30
+          ATOMS 31 32
+          ATOMS 33 34
+          ATOMS 35 36
+          ATOMS 37 38
+          ATOMS 39 40
+          ATOMS 41 42
+          ATOMS 43 44
+          ATOMS 45 46
+          ATOMS 47 48
+          ATOMS 49 50
+          ATOMS 51 52
+          ATOMS 53 54
+          ATOMS 55 56
+          ATOMS 57 58
+          ATOMS 59 60
+          ATOMS 61 62
+          ATOMS 63 64
+        &END BOND
+      &END GENERATE
+    &END TOPOLOGY
+  &END SUBSYS
+&END FORCE_EVAL
